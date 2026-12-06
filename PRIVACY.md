@@ -8,9 +8,9 @@ Source code: <https://github.com/Disservin/stockfish-wiki-bot>
 
 ## What data the bot accesses
 
-- **Message content.** When a message is posted in a channel the bot can see, the
-  bot checks its text for chess notation (FEN positions or PGN move lists). The
-  "chessify" context-menu command does the same check on the message you pick.
+- **Message content.** Only when you use the "chessify" context-menu command
+  (Apps → chessify) on a message, the bot checks that message's text for chess
+  notation (FEN positions or PGN move lists). It does not read other messages.
 - **Slash command input.** The bot reads the options you pass to its commands
   (`/wiki`, `/fen`, `/github`, `/dev-builds`) so it can answer them.
 
@@ -22,7 +22,7 @@ analyze a position, wiki links, commit links or release information.
 ## Storage
 
 The bot does **not** store, log or keep any message content, user data or command
-input. Each message is processed in memory when it arrives and dropped right after.
+input. Each request is processed in memory and dropped right after.
 The bot has no database.
 
 ## Sharing with third parties

@@ -39,30 +39,8 @@ function formatPGN(pgn) {
 	return newLines.join("\n");
 }
 
-async function fetchReply(message) {
-	const repliedMessage = await message.fetchReference();
-	if (!repliedMessage.content.length) return undefined;
-
-	return repliedMessage.content.trim();
-}
-
-async function chessify(message, isAppsCommand = false) {
-	const prefix = "/";
-
-	// dont format messages from bots, might be recursive
-	if (message.author.bot) return undefined;
-
-	if (
-		!isAppsCommand &&
-		(message.reference === null ||
-			message.content.trim() !== `${prefix}chessify`)
-	) {
-		return undefined;
-	}
-
-	const content = isAppsCommand
-		? message.content.trim()
-		: await fetchReply(message);
+function chessify(content) {
+	content = content?.trim();
 
 	if (!content) return undefined;
 

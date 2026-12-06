@@ -12,11 +12,7 @@ const data = new ContextMenuCommandBuilder()
 module.exports = {
 	data: data,
 	async execute(interaction) {
-		const content = await interaction.channel.messages.fetch(
-			interaction.targetId
-		);
-
-		const formatted = await chessify(content, true);
+		const formatted = chessify(interaction.targetMessage.content);
 
 		if (!formatted || formatted === "error") {
 			await interaction.reply({
